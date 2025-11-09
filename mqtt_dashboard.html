@@ -18,9 +18,13 @@ box-shadow:0 4px 8px rgba(0,0,0,0.1);margin:15px;padding:20px;min-width:200px;}
 <div class="card"><h2>🧲 Proximity Alert</h2><p id="alert" class="alert">Waiting...</p></div>
 
 <script>
-const broker = 'ws://192.168.31.244:9001'; // <-- your PC IP
-const topic  = 'esp32/proximity';
-const client = mqtt.connect(broker);
+const client = mqtt.connect("wss://228c004315f845afa070feebc92c2633.s1.eu.hivemq.cloud:8884/mqtt", {
+  username: "esp32user",
+  password: "Esp32pass"
+});
+
+const topic = "esp32/proximity";
+
 
 client.on('connect', () => {
   console.log('Connected to broker');
@@ -38,3 +42,4 @@ client.on('message', (t, m) => {
 </script>
 </body>
 </html>
+
